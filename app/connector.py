@@ -5,7 +5,7 @@ is injected by the Sprites gateway — it never enters the Sprite, so this
 code contains no token and sends no Authorization header.
 
 Discovery order:
-1. `sprite-env connectors find github --json` (documented Sprites 2 flow)
+1. `sprite-env connectors find github` (documented Sprites 2 flow, JSON out)
    -> connector.gateway_base_url when match == "connected".
 2. SPRITES_GATEWAY_BASE_URL / CONNECTOR_GATEWAY_BASE_URL env override
    (e.g. http://sprite.internal/v1/gateway/github/<connection_id>).
@@ -35,7 +35,7 @@ def discover_gateway() -> tuple[str | None, str]:
     if exe:
         try:
             out = subprocess.run(
-                [exe, "connectors", "find", "github", "--json"],
+                [exe, "connectors", "find", "github"],
                 capture_output=True, text=True, timeout=20)
             data = json.loads(out.stdout or "{}")
             conn = data.get("connector") or {}

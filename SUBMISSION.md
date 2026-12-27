@@ -5,8 +5,8 @@
 
 ## Form fields (Google Form linked from fly.io/hackmas)
 
-- **Link to code:** `<public repo URL>`
-- **Demo link:** `<Sprite HTTPS URL and/or social post URL>`
+- **Link to code:** https://github.com/1zeon/spritekeeper
+- **Demo link:** https://spritekeeper-cani3.sprites.app
 - **What does your agent do? (a sentence or two)**
 
   SpriteKeeper is a personal agent that lives on a Fly.io Sprite and
@@ -25,7 +25,7 @@
 > remembers what I pin/mute/dismiss, and serves one calm morning brief.
 > It only proposes — I decide.
 >
-> Demo: <link> · Code: <link> #Hackmas
+> Demo: https://spritekeeper-cani3.sprites.app · Code: https://github.com/1zeon/spritekeeper #Hackmas
 
 ## Longer post draft (LinkedIn / Reddit)
 
@@ -44,7 +44,7 @@
 > Zero dependencies, Python stdlib only, same code runs locally with
 > demo data and on a Sprite with the real connector.
 >
-> Demo: <link> · Code: <link> · @flydotio #Hackmas
+> Demo: https://spritekeeper-cani3.sprites.app · Code: https://github.com/1zeon/spritekeeper · @flydotio #Hackmas
 
 ## Demo video script (60–90 seconds, optional "bonus points")
 
