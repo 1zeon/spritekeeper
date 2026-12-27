@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpriteKeeper — your agent on a Sprite</title>
+<style>
+:root{color-scheme:light dark;--bg:#0b1020;--card:#151b31;--text:#eef1ff;--muted:#9aa6c7;--accent:#7c5cff;--hot:#ff5c7a;--warm:#ffb454}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#2a1e5c,transparent),var(--bg);color:var(--text)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:34px;margin:0}.sub{color:var(--muted);margin:6px 0 18px;line-height:1.5}
+.pill{display:inline-block;padding:5px 11px;border:1px solid #ffffff2a;border-radius:999px;font-size:13px;color:var(--muted);margin:0 6px 14px 0}
+.pill b{color:var(--text)}
+.card{background:var(--card);border:1px solid #ffffff14;border-radius:16px;padding:16px 18px;margin:12px 0}
+.score{float:right;font-weight:800;font-size:22px}.hot{color:var(--hot)}.warm{color:var(--warm)}
+.title{font-weight:700;font-size:17px}.meta{color:var(--muted);font-size:13px;margin:4px 0}
+.why{color:var(--muted);font-size:14px;line-height:1.55}.act{margin-top:8px;font-size:14px}
+button{background:#ffffff14;color:var(--text);border:1px solid #ffffff26;border-radius:10px;padding:7px 12px;cursor:pointer;margin:10px 6px 0 0}
+button:hover{background:var(--accent)}
+pre{white-space:pre-wrap;background:#00000040;border-radius:14px;padding:16px;line-height:1.55;font-size:14px}
+a{color:#b7a8ff}
+</style></head><body><div class="wrap">
+<h1>🧚 SpriteKeeper</h1>
+<p class="sub">A personal agent that lives on your Fly.io Sprite. It watches your
+GitHub repos through a <b>Sprites connector</b> (the token never enters the Sprite),
+remembers what <i>you</i> care about, and hands you one calm morning brief.
+It only proposes — you decide.</p>
+<div id="pills"></div>
+<h2>Needs you first</h2><div id="items">Loading…</div>
+<h2>Morning brief</h2><pre id="brief"></pre>
+</div>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function act(path,body){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});render(await r.json())}
+function render(s){
+ document.getElementById('pills').innerHTML=
+  `<span class="pill">Source <b>${esc(s.source)}</b></span>`+
+  `<span class="pill">GitHub connector <b>${s.connector.connected?'connected':'demo mode'}</b></span>`+
+  `<span class="pill">Memory <b>${s.memory.dismissed.length} dismissed · ${s.memory.pinned_repos.length} pinned</b></span>`;
+ document.getElementById('items').innerHTML=s.items.length?s.items.map(i=>`
+  <div class="card"><span class="score ${i.score>=70?'hot':i.score>=45?'warm':''}">${i.score}</span>
+  <div class="title">${esc(i.title)}</div>
+  <div class="meta">${esc(i.id)} · ${esc(i.kind.replace('_',' '))} · ${i.comments} comments · ${(i.labels||[]).map(esc).join(', ')}</div>
+  <div class="why">Why: ${esc(i.reasons.slice(1).join('; ')||'routine')}</div>
+  <div class="act">→ ${esc(i.suggested_action)} ${i.url?`<a href="${esc(i.url)}" target="_blank" rel="noopener">open</a>`:''}</div>
+  <button onclick="act('/api/approve',{id:'${esc(i.id)}'})">✓ I'll handle it</button>
+  <button onclick="act('/api/dismiss',{id:'${esc(i.id)}'})">Dismiss &amp; remember</button>
+  <button onclick="act('/api/pin-repo',{repo:'${esc(i.repo)}'})">📌 Pin repo</button></div>`).join('')
+  :'<div class="card">All quiet. Nothing needs you today. 🎉</div>';
+ document.getElementById('brief').textContent=s.brief;
+}
+fetch('/api/state').then(r=>r.json()).then(render);
+</script></body></html>
